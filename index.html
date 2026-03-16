@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<!-- ctrl+/:注释 给代码解释用的 <!DOCTYPE html>是html5版本 -->
+<!-- 用英语语言编写网页 -->
+<html lang="en">
+<!-- 头部 -->
+
+<head>
+    <!-- 元信息：配置编码格式，关键词搜索，描述，作者.... -->
+    <!-- 编码格式国际通用 如果没有这个代码会报乱码 -->
+    <meta charset="UTF-8">
+    <!-- 适配多端 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 网页标题 -->
+    <title>滨海学院</title>
+    <!-- 引入外部css文件 -->
+    <link rel="stylesheet" href="./css/index.css">
+</head>
+<!-- 身体 网页中所有能够看到的内容都在这里面写 -->
+
+<body>
+    <!-- src视频地址 -->
+    <!-- autoplay自动播放，必须静音才可以 muted静音 -->
+    <!-- loop无限播放 -->
+    <video src="./video/a0.mp4" autoplay muted loop></video>
+
+    <div class="header">
+        <div class="header-left">全球城市天气预报</div>
+        <div class="header-center">
+            <ul>
+                <li>
+                    <a href="">首页</a>
+                </li>
+                <li>
+                    <a href="" class="active">今日天气</a>
+                </li>
+                <li>
+                    <!-- 防止点击a刷新  -->
+                    <a href="javascript:;" class="more">更多天气</a>
+                </li>
+                <li>
+                    <a href="">新闻资讯</a>
+                </li>
+                <li>
+                    <a href="">联系我们</a>
+                </li>
+            </ul>
+        </div>
+        <div class="header-right">
+            <img src="./img/adre.png" alt="">
+            <span class="location">青岛</span>
+            <input type="text" value="青岛">
+            <button>搜索</button>
+        </div>
+    </div>
+
+    <div class="box">
+        <div class="box-left">
+            <h1>
+                <span class="city">青岛</span>
+                <span>今日天气</span>
+                <span>[刚刚更新]</span>
+            </h1>
+            <div class="weather">
+                <span>24</span>℃
+                <img src="./icon/100.png" alt="">
+            </div>
+            <p>
+                <b>26℃ ~ 30℃</b>
+            </p>
+            <div class="row-1">
+                <div>
+                    <span>天气:</span>
+                    <span>多云</span>
+                </div>
+                <div>
+                    <span>湿度:</span>
+                    <span>50%</span>
+                </div>
+            </div>
+            <div class="row-1 row-2">
+                <div>
+                    <span>风向:</span>
+                    <span>西北风</span>
+                </div>
+                <div>
+                    <span>风力等级:</span>
+                    <span>3级</span>
+                </div>
+            </div>
+            <h3>温馨提示</h3>
+            <div class="desc">
+                穿衣指数：建议着薄外套、开衫牛仔衫裤等服装。年老体弱者应适当添加衣物，宜着夹克衫、薄毛衣等。
+            </div>
+        </div>
+        <div class="box-right">
+            <div>
+                <p>运动指数</p>
+                <span>适宜</span>
+            </div>
+            <div>
+                <p>洗车指数</p>
+                <span>适宜</span>
+            </div>
+            <div>
+                <p>穿衣指数</p>
+                <span>适宜</span>
+            </div>
+            <div>
+                <p>钓鱼指数</p>
+                <span>适宜</span>
+            </div>
+            <div>
+                <p>防晒指数</p>
+                <span>适宜</span>
+            </div>
+            <div>
+                <p>旅游指数</p>
+                <span>适宜</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Design by： byesame 滨海学院 版权所有，违者必究 数据来源： 和风天气
+    </div>
+
+    <div class="msgBox">
+        <div class="msgBox-content">
+            <h1 class="title">未来七天天气预报</h1>
+            <span>X</span>
+            <ul>
+                
+            </ul>
+        </div>
+    </div>
+</body>
+
+</html>
+<script>
+    // 封装了一个函数,这个函数返回的结果是标签
+    function $(dom) {
+        // document.querySelector获取标签
+        return document.querySelector(dom)
+    }
+    // 获取网页元素
+    console.log($(".header button"))
+    // 给按钮添加点击事件
+    $(".header button").onclick = function () {
+        // esc下面的两个点``
+        // fetch发送请求接口的
+        fetch(`http://124.222.209.246:3000/v7/weather/30d?location=` + $(".header input").value)
+            .then(res => res.json())
+            .then(res => {
+                console.log(res.data.daily[0])
+                //  将你输入框中的数据赋值给网页元素
+                $(".location").innerHTML = $(".header input").value
+                $(".city").innerHTML = $(".header input").value
+
+                //  渲染平均气温 = (最高气温 + 最低气温) / 2
+                // Number转为数字类型
+                var a = Number(res.data.daily[0].tempMin)
+                var b = Number(res.data.daily[0].tempMax)
+                // 求平均值 并且取整数
+                var avg = parseInt((a + b) / 2)
+                $(".weather span").innerHTML = avg
+                //  渲染最高和最低气温
+                $(".box-left p b").innerHTML = res.data.daily[0].tempMin + "℃ ~" + res.data.daily[0].tempMax + "℃"
+                // 渲染图标
+                // iconDay:返回的是数字对应文件夹中的图片
+                $(".weather img").src = "./icon/" + res.data.daily[0].iconDay + ".png"
+
+                // 获取row-1第一个div里面的最后一个span标签
+                $(".row-1 div:nth-child(1) span:last-child").innerHTML = res.data.daily[0].textDay
+                // 湿度
+                $(".row-1 div:nth-child(2) span:last-child").innerHTML = res.data.daily[0].humidity + "%"
+                // 风向
+                $(".row-2 div:nth-child(1) span:last-child").innerHTML = res.data.daily[0].windDirDay
+                // 风力等级
+                $(".row-2 div:nth-child(2) span:last-child").innerHTML = res.data.daily[0].windScaleDay + "级"
+
+                // 每次渲染数据之前清空内容
+                $(".msgBox ul").innerHTML=''
+                // 渲染模态框数据
+                // i = 0 1 2 3 4 5 6把他当成下标取值渲染
+                for (var i = 0; i < 7; i++) {
+                    // esc下面的引号``
+                    $(".msgBox ul").innerHTML+=`
+                        <li>
+                            <p>${res.data.daily[i].fxDate}</p>
+                            <img src="./icon/${res.data.daily[i].iconDay}.png" alt="">
+                            <p>${res.data.daily[i].textDay}</p>
+                            <p>${res.data.daily[i].tempMin}℃ ~ ${res.data.daily[i].tempMax}℃</p>
+                            <p>风力:${res.data.daily[i].windScaleDay}级</p>
+                            <p>风向:${res.data.daily[i].windDirDay}</p>
+                            <p>湿度:${res.data.daily[i].humidity}%</p>d
+                        </li>
+                    `
+                }
+            })
+
+        // 温馨提示
+        fetch("http://124.222.209.246:3000/v7/indices/1d?location=" + $(".header input").value)
+            .then(res => res.json())
+            .then(res => {
+                // 渲染温馨提示
+                $(".desc").innerHTML = res.data.daily[0].text
+                console.log(res, "温馨提示")
+                //  渲染右边的指数
+                $(".box-right div:nth-child(1) span").innerHTML = res.data.daily[0].category
+                $(".box-right div:nth-child(2) span").innerHTML = res.data.daily[1].category
+                $(".box-right div:nth-child(3) span").innerHTML = res.data.daily[2].category
+                $(".box-right div:nth-child(4) span").innerHTML = res.data.daily[3].category
+                $(".box-right div:nth-child(5) span").innerHTML = res.data.daily[15].category
+                $(".box-right div:nth-child(6) span").innerHTML = res.data.daily[5].category
+
+            })
+    }
+
+    // 打开页面默认调用函数
+    $(".header button").onclick()
+
+    // 点击更多天气显示模态框
+    $(".more").onclick = function () {
+        $(".msgBox").style.display = "block"
+    }
+    // 当我点击X的时候关闭模态框
+    $(".msgBox span").onclick = function () {
+        $(".msgBox").style.display = "none"
+    }
+</script>

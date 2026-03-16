@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="bh">
+        <h1>我是div</h1>
+    </div>
+    <button>点击</button>
+</body>
+
+</html>
+<script>
+    var oDiv = document.getElementById("bh");
+    // 通过选择器获取
+    var oDiv = document.querySelector("#bh h1")
+    console.log(oDiv)
+    // 通过标签名获取
+    console.log(oDiv.innerHTML)
+    // 设置标签里面的内容
+    // 模板字符串  esc下面的点表示字符串
+    var a = "滨海学院";
+    oDiv.innerHTML = `${a}7组喝星巴克`;
+    // 定义函数
+    function $(dom) {
+        var a = document.querySelector(dom);
+        console.log("a")
+    }
+    // 调用函数传递参数
+    $("#bh h1")
+    // 获取按钮
+    var btn =document.querySelector("button");
+    // 给按钮加点击事件，当我点击时候
+    btn.onclick = function(){
+        alert("hellow world")}
+</script>
